@@ -7,6 +7,9 @@ $accent-strong: #239b78;
 $accent: #31b98f;
 $accent-hover: #56d6b0;
 $accent-focus: #14b8a6;
+$button-focus-surface: #fff0ad;
+$button-focus-border: #ffe082;
+$button-focus-text: #14222e;
 $on-accent: #061510;
 $text-primary: #f5f8fb;
 $text-secondary: #d9e5ef;
@@ -329,11 +332,27 @@ Button {
     content-align: center middle;
 }
 
-Button:hover,
-Button:focus {
+Button:hover {
     background: $accent-hover;
     color: $on-accent;
     border: none;
+}
+
+/* Keyboard focus is intentionally much stronger than hover. Keep the one-row
+   button geometry unchanged: outline does not consume border space. */
+Button:focus,
+Button.-primary:focus,
+Button.-success:focus,
+Button.-warning:focus,
+Button.-error:focus {
+    background: $button-focus-surface;
+    color: $button-focus-text;
+    outline: solid $button-focus-border;
+    text-style: bold;
+}
+
+Button:disabled {
+    outline: none;
 }
 
 Button.-primary {

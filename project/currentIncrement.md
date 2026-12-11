@@ -69,3 +69,18 @@ Extend the 0.11 backlog with the following acceptance work:
 - Shared requirements and testing follow-up: reconcile superseded scope and dependencies, distinguish baseline failures from regressions, record automated versus staging acceptance separately, and explicitly gate sensitive changes on security/privacy verification (including exclusion of credential or token-bearing messages from diagnostic copies).
 
 These are planned improvements, not evidence of implementation or passing tests. Preserve the existing 0.11 ordering and evaluate the shared-standard follow-ups alongside managed-content parity before publishing updated consumer guidance.
+
+### PHP and HTML formatting — additional HWFC feedback
+
+Source: [HWFC 0.6.1 release commit](https://github.com/Glawster/hwfcWebsite/commit/a310d5610bdb63c8f6b6c2d307b97cec7b97a976). The formatting implementation is on the production release history, not yet present in the reviewed 0.7 instructions.
+
+Add a language-aware formatting work item to 0.11, alongside REQ-031 managed-content parity and REQ-035 release guidance:
+
+- For PHP projects, provide managed or opt-in PHP CS Fixer configuration: PSR-12, migration rules matching the declared PHP target (PHP 8.1 in HWFC), short arrays, ordered/unused imports, single quotes, multiline trailing commas and blank-line cleanup; risky fixers disabled. Exclude dependencies/generated directories and ignore the fixer cache.
+- For HTML and HTML embedded in PHP, provide js-beautify configuration: four-space indentation, PHP templating enabled, no automatic line wrapping, at most one preserved blank line, final newline, no extra liners. HWFC pins js-beautify 2.0.3; verify tool versions before standardising.
+- Install language-specific pre-commit hooks, HTML beautifier before PHP CS Fixer, using staged paths and preserving existing project hooks. Detect applicable languages; do not add PHP/Node dependencies to Python-only projects. Provide actionable missing-tool guidance and report-only checks; preserve project-specific overrides.
+- Release checks must run applicable formatters over all tracked source and pass without changes, in addition to PHP syntax checks and existing Python checks where relevant. Verify formatter convergence (second pass unchanged), mixed PHP/HTML rendering and whitespace-sensitive content; prefer semantic DOM assertions or whitespace-tolerant markup tests where whitespace is immaterial.
+- Keep bulk formatting separate from functional changes; document commit SHAs in project-owned `.git-blame-ignore-revs` and explain local Git configuration. Never deploy HWFC-specific SHAs to other repositories.
+- Test create/migrate/update/check and installed-wheel managed-content parity for the new configurations and hooks, including idempotence and preservation of unmanaged settings.
+
+Related UI learning: consider a shared typography convention for headings and field labels (Title Case, preserving acronyms and proper nouns), with sentence case for body text, questions, declarations and validation messages; never transform user-entered values. Keep project-specific exceptions explicit.

@@ -56,3 +56,16 @@ runtime/onboarding consistency refinements identified during alignment review.
 
 Backlog items 031-036 are derived from the OMPR 0.10 alignment review in
 `organiseMyConda/project/reviews/2026-11-25-ompr010Alignment.md`.
+
+## HWFC consumer-project feedback (2026-12-11)
+
+Source: [hwfcWebsite release/0.7](https://github.com/Glawster/hwfcWebsite/tree/release/0.7), particularly its project-specific instructions and current increment. Shared agent instructions already match 0.11a1; do not copy consumer-specific configuration back into the master.
+
+Extend the 0.11 backlog with the following acceptance work:
+
+- REQ-035: verify alpha allocation against branches and tags; document integrating production hotfixes into the active release branch without modifying production to resolve conflicts. Record operational migration steps, including scheduled commands affected by CLI flag changes.
+- REQ-034: preserve project-specific verification, hosting and layout guidance during onboarding; allow narrowly scoped legacy naming exceptions for persisted schemas and identifiers, with a linked migration requirement and no piecemeal breaking renames.
+- Shared standards follow-up: apply dry-run-by-default and `--confirm` / `-y` to mutating CLI commands regardless of implementation language; test refusal of obsolete flags and document scheduler changes. Distinguish read-only commands.
+- Shared requirements and testing follow-up: reconcile superseded scope and dependencies, distinguish baseline failures from regressions, record automated versus staging acceptance separately, and explicitly gate sensitive changes on security/privacy verification (including exclusion of credential or token-bearing messages from diagnostic copies).
+
+These are planned improvements, not evidence of implementation or passing tests. Preserve the existing 0.11 ordering and evaluate the shared-standard follow-ups alongside managed-content parity before publishing updated consumer guidance.
